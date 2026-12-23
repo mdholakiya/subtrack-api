@@ -39,6 +39,16 @@ npm run dev             # http://localhost:5000/health
 
 API docs: http://localhost:5000/docs
 
+## Run tests
+
+Tests use a throwaway local Postgres, never your real database.
+
+```bash
+docker run -d --name subtrack-test-db -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:5434:5432 postgres:16-alpine
+# add TEST_DATABASE_URL from .env.example to your .env, then:
+npm test
+```
+
 ## Run with Docker
 
 ```bash
