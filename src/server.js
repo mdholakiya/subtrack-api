@@ -19,4 +19,17 @@ if (!process.env.RAZORPAY_WEBHOOK_SECRET)
 const app = require('./app');
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const server = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+// Docker sends SIGTERM when stopping the container: finish requests, close DB, then exit
+const pool = require('./config/db');
+const shutdown = (signal) => {
+  console.log(`${signal} received, shutting down...`);
+  server.close(async () => {
+    await pool.end();
+    process.exit(0);
+  });
+  setTimeout(() => process.exit(1), 10000).unref(); // force exit after 10s
+};
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);

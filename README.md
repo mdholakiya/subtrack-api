@@ -39,6 +39,13 @@ npm run dev             # http://localhost:5000/health
 
 API docs: http://localhost:5000/docs
 
+## Run with Docker
+
+```bash
+docker build -t subtrack-api .
+docker run -d --name subtrack -p 5000:5000 --env-file .env subtrack-api
+```
+
 Before you start the server, run `db/schema.sql` in the Supabase SQL Editor.
 
 ## Live demo
