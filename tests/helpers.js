@@ -31,6 +31,14 @@ const fakeRazorpay = {
 const rzpPath = require.resolve('../src/config/razorpay');
 require.cache[rzpPath] = { id: rzpPath, filename: rzpPath, loaded: true, exports: fakeRazorpay };
 
+// ---- rate limit switch: off by default, so normal tests aren't blocked ----
+const rlPath = require.resolve('../src/middleware/rateLimit');
+const realLimiter = require(rlPath).authLimiter;
+const rateLimitSwitch = { on: false };
+require.cache[rlPath].exports = {
+  authLimiter: (req, res, next) => (rateLimitSwitch.on ? realLimiter(req, res, next) : next()),
+};
+
 const app = require('../src/app');
 const pool = require('../src/config/db');
 
@@ -95,5 +103,5 @@ async function sendWebhook(base, event, { signature, raw } = {}) {
 }
 
 module.exports = {
-  app, pool, fakeRazorpay, startServer, resetDb, createUser, subscriptionEvent, sign, sendWebhook,
+  app, pool, fakeRazorpay, rateLimitSwitch, startServer, resetDb, createUser, subscriptionEvent, sign, sendWebhook,
 };
