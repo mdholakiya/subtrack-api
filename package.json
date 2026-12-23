@@ -1,7 +1,7 @@
 {
-  "name": "subtrack-saas-api",
+  "name": "subtrack-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "Subscription SaaS backend: JWT auth, Razorpay billing, webhooks and Pro-only access. Express + PostgreSQL + Docker.",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -9,9 +9,25 @@
     "db:test": "node db/test-connection.js",
     "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\""
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "express",
+    "postgresql",
+    "razorpay",
+    "subscriptions",
+    "saas",
+    "jwt",
+    "rest-api",
+    "docker"
+  ],
+  "author": "mansidholakiya",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdholakiya/subtrack-api.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "type": "commonjs",
   "dependencies": {
     "bcrypt": "^6.0.0",

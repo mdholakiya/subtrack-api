@@ -61,3 +61,7 @@ Before you start the server, run `db/schema.sql` in the Supabase SQL Editor.
 ## Live demo
 
 Coming soon.
+
+## License
+
+[MIT](LICENSE) © mansidholakiya
